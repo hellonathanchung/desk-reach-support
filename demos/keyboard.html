@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elsewhere · iPad keyboard prototype</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#2e1d43;--purple:#5b3a96;--gap:clamp(4px,.58vw,9px)}
+body{margin:0;background:#f6f3fb}
+button{font:inherit;cursor:pointer;color:inherit;border:none;background:none;touch-action:manipulation}
+button:focus-visible{outline:3px solid #8555ca;outline-offset:2px}
+header,nav,.row,.bar,#keyboard{display:flex;align-items:center}
+header,nav{justify-content:space-between;gap:10px}
+header{height:60px;padding:0 2vw}
+.brand{font-weight:730;letter-spacing:-.06em;font-size:23px;display:flex;align-items:center;gap:9px}
+.brand svg{width:28px;height:28px}
+header span{font-size:13px;color:#594870}
+#reset,nav button{font-size:14px;font-weight:550;border-radius:50px;padding:9px 13px;color:var(--purple)}
+#reset,nav button[aria-pressed=true],nav button:hover{background:#ded5ed}
+#stage{position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 65% 130%,#f5b3cf,transparent 67%),linear-gradient(125deg,#492383,#9160d1 50%,#e1cdfd);height:max(226px,calc(100svh - 135px - clamp(232px,24vw,368px)))}
+#stage::before{content:"";position:absolute;inset:-30% -10% 45%;border:6vw solid #efeaff4d;border-radius:50%;transform:rotate(-18deg);z-index:-1}
+.window{width:min(77%,800px);height:76%;min-height:148px;display:flex;flex-direction:column;background:#fff;border-radius:16px;box-shadow:0 22px 50px #24133940;overflow:hidden}
+.bar{height:42px;flex-shrink:0;position:relative;justify-content:center;border-bottom:1px solid #eeebf4;background:#faf9fc;font-size:13px;font-weight:600;color:#635673}
+.lights{position:absolute;left:18px;width:11px;height:11px;background:#ff655d;border-radius:50%;box-shadow:18px 0 #ffbe45,36px 0 #35c858}
+#note{white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;flex:1;margin:0;line-height:1.55;font-size:clamp(17px,1.65vw,24px);padding:clamp(16px,2vw,30px);color:#2e2338;cursor:text;caret-color:transparent;user-select:none}
+#note mark{background:#dacaff;color:inherit}
+#caret{border-left:2px solid #7544ba;margin-right:-2px;animation:blink 1s infinite steps(1)}
+@keyframes blink{50%{opacity:0}}
+#cursor{position:absolute;width:25px;filter:drop-shadow(0 3px 3px #28173670);pointer-events:none;z-index:2}
+#tip{position:absolute;bottom:2.7%;color:white;background:#372059ab;font-size:13px;border-radius:50px;padding:5px 14px;text-align:center;pointer-events:none;max-width:96%}
+section{background:#e8e2f1;padding:0 max(1vw,8px) 12px;user-select:none;-webkit-user-select:none}
+nav{height:58px}
+nav>div{display:flex;gap:2px;align-items:center}
+nav i{width:1px;height:18px;background:#c5b9d5;margin:0 .4em}
+#keyboard{height:clamp(232px,24vw,368px);align-items:stretch;gap:14px}
+#keys{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:var(--gap);min-width:0;flex:1}
+.row{gap:var(--gap);align-items:stretch;display:grid;grid-template-columns:repeat(60,minmax(0,1fr));column-gap:0;margin-inline:calc(var(--gap) / -2)}
+.key{min-width:0;position:relative;background:#fcf9ff;border-radius:clamp(6px,.8vw,12px);border:1px solid #3d18500a;box-shadow:0 1.5px 1px #2d19452a;font-size:clamp(17px,1.75vw,26px);margin-inline:calc(var(--gap) / 2);padding:0 1px;transition:transform .1s,background-color .1s}
+.key small{position:absolute;right:9%;top:6%;font-size:clamp(9px,.95vw,14px);color:var(--purple);font-weight:600}
+.key.control{background:#d6cce6;font-size:clamp(12px,1.2vw,17px);font-weight:520}
+.key.space{font-size:14px}
+.key.primary,.key.selected{background:var(--purple);color:white}
+.key:active{transform:scale(.93);background:#bc9ce8}
+.key span{font-size:1.2em;vertical-align:middle}
+#pad{flex:0 0 23.7%;border-radius:18px;border:1px solid #c2b0db;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;background:radial-gradient(#6e4ea229 .9px,transparent 1px) 0 0/18px 18px,#f5f0fc;touch-action:none;cursor:default;font-weight:600;transition:background-color .18s}
+#pad svg{width:23px;fill:var(--purple)}
+#pad span{font-weight:400;font-size:13px;color:#756886;line-height:1.4}
+#pad.drag{border:2px solid var(--purple);background-color:#dfd2f5}
+#pad[hidden]{display:none}
+@media(max-width:1050px){.key.control b{display:none}nav button{padding:8px}.key small{font-size:10px}.key.hinted{padding-top:8px}}
+@media(max-width:760px){header{height:52px}.brand{font-size:19px}header span{font-size:11px}.window{width:94%}nav{height:49px}nav button,#reset{font-size:12px;padding:7px 5px}#pad{flex-basis:21%;gap:4px;font-size:12px}#pad span{font-size:11px}#keyboard{gap:6px;height:212px}#tip{font-size:11px}.key{font-size:15px}.key.control,.key.space{font-size:11px}.key small{font-size:9px;top:1px;right:2px}}
+@media(max-width:590px){#keyboard{flex-direction:column;height:auto;gap:10px}#pad{min-height:103px}#keys{flex:none;height:200px}.key{font-size:13px}.key small{font-size:8px}.key.control,.key.space{font-size:10px}#stage{height:clamp(240px,44svh,420px)}.window{height:70%;margin-bottom:5%}header span{max-width:96px;text-align:center}#pad span br{display:none}.lights{left:12px;transform:scale(.7)}#pad svg{width:16px}nav i{display:none}:root{--gap:3px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="brand" style="text-decoration:none;color:inherit" aria-label="Back to Elsewhere" href="https://nathanchung.com/elsewhere#ew-demos"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#deccff"/><path d="M15 6L6 11V22L15 17M17 26L26 21V10L17 15M7 11L25 21" fill="none" stroke="#392052" stroke-width="2.6" stroke-linejoin="round"/></svg>Elsewhere</a><span>iPad preview · Sample document</span><button id="reset">Start over</button></header>
+<main>
+<div id="stage">
+<div class="window"><div class="bar"><i class="lights"></i>Untitled.txt</div><div id="note" aria-label="Sample document"></div></div>
+<svg id="cursor" viewBox="0 0 26 32"><path d="M2 2L23 19H14L19 29L14 31L9 21L2 27Z" fill="#221530" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+<div id="tip" role="status">Try ⌘ A, then type. Slide on the trackpad and tap to place the cursor.</div>
+</div>
+<section>
+<nav><div><button data-cmd="z">↶ Undo</button><button data-cmd="Z">↷ Redo</button><i></i><button data-cmd="x">Cut</button><button data-cmd="c">Copy</button><button data-cmd="v">Paste</button></div><button id="toggle" aria-pressed="true">◧ Trackpad</button></nav>
+<div id="keyboard"><div id="keys"></div>
+<div id="pad" aria-label="Trackpad"><svg viewBox="0 0 26 32" aria-hidden="true"><path d="M2 2L23 19H14L19 29L14 31L9 21L2 27Z"/></svg><strong>Tap to click</strong><span>Hold to drag · Slide to move</span></div></div>
+</section>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const keys = el('keys'), pad = el('pad'), note = el('note'), cursor = el('cursor'), stage = el('stage');
+const status = message => el('tip').textContent = message;
+let value, pos, anchor, clipboard, undo, redo, flags, caps, fn, x=.64, y=.5, dragging=false;
+const start = () => Math.min(anchor,pos), end = () => Math.max(anchor,pos);
+const save = () => ({value,pos,anchor});
+function draw(){
+  const mark=document.createElement('mark'), caret=document.createElement('span');
+  caret.id='caret';
+  mark.textContent=value.slice(start(),end());
+  note.replaceChildren(value.slice(0,start()),...(anchor>pos?[caret,mark]:[mark,caret]),value.slice(end())+'\u200b');
+  const bounds=note.getBoundingClientRect(), c=caret.getBoundingClientRect();
+  if(c.bottom>bounds.bottom-5)note.scrollTop+=c.bottom-bounds.bottom+10;
+  if(c.top<bounds.top+5)note.scrollTop-=bounds.top-c.top+10;
+}
+function change(text){
+  undo.push(save()); redo=[];
+  value=value.slice(0,start())+text+value.slice(end());
+  pos=anchor=start()+text.length;
+}
+function action(cmd){
+  if(cmd==='a'){anchor=0;pos=value.length}
+  else if(cmd==='z'||cmd==='Z'){
+    const [src,dest]=cmd==='z'?[undo,redo]:[redo,undo];
+    if(src.length){dest.push(save());({value,pos,anchor}=src.pop())}
+  }else if(cmd==='c'||cmd==='x'){
+    if(start()!==end()){clipboard=value.slice(start(),end());if(cmd==='x')change('');status('Copied inside the demo. Your device clipboard stays private.')}
+  }else if(cmd==='v'){if(clipboard)change(clipboard);else status('Select and copy some sample text first.')}
+  else status('⌘ '+cmd.toUpperCase()+' · Shortcut preview only');
+  flags.clear(); fn=false; draw(); render();
+}
+const hints={z:'Undo',x:'Cut',c:'Copy',v:'Paste',a:'All',f:'Find',o:'Open',n:'New',s:'Save',p:'Print'};
+const baseRow="`1234567890-=[]\\;',./";
+const shifts=Object.fromEntries(Array.from("~!@#$%^&*()_+{}|:\"<>?",(c,i)=>[baseRow[i],c]));
+function printed(k){return /^[a-z]$/.test(k)?(flags.has('⌘')||caps!==flags.has('⇧')?k.toUpperCase():k):flags.has('⇧')?shifts[k]||k:k}
+function press(k){
+  const shift=flags.has('⇧');
+  status('Local demo · Nothing is sent to your Mac.');
+  if(['⌘','⌃','⌥','⇧'].includes(k)){flags.has(k)?flags.delete(k):flags.add(k);render();return}
+  if(k==='⇪'){caps=!caps;render();return}
+  if(k==='fn'){fn=!fn;render();return}
+  if(flags.has('⌘')&&k.length===1)return action(k==='z'&&shift?'Z':k);
+  if(flags.has('⌃')||flags.has('⌥'))status([...flags,k].join(' ')+' · Shortcut preview only');
+  else if(k==='⌫'||k==='⌦'){
+    if(anchor===pos){
+      const next=Math.min(value.length,Math.max(0,pos+(k==='⌫'?-1:1)));
+      if(next!==pos){
+        undo.push(save());redo=[];
+        value=value.slice(0,Math.min(next,pos))+value.slice(Math.max(next,pos));
+        pos=anchor=Math.min(next,pos);
+      }
+    }else change('');
+  }else if(['←','↑','↓','→','home','end','pg ↑','pg ↓'].includes(k)){
+    const lines=value.split('\n'), before=value.slice(0,pos).split('\n'), row=before.length-1, col=before.at(-1).length;
+    const target=row+(k==='↑'?-1:1);
+    if(k==='←'||k==='→')pos=Math.max(0,Math.min(value.length,pos+(k==='←'?-1:1)));
+    else if(k==='home'||k==='pg ↑')pos=0;
+    else if(k==='end'||k==='pg ↓')pos=value.length;
+    else pos=target<0?0:target>=lines.length?value.length:lines.slice(0,target).join('\n').length+(target?1:0)+Math.min(col,lines[target].length);
+    if(!shift)anchor=pos;
+  }else if(k==='esc'){anchor=pos;locked(false)}
+  else if(k==='↵'||k==='space'||k==='⇥')change(k==='↵'?'\n':k==='space'?' ':'    ');
+  else if(k.length===1)change(printed(k));
+  else status(k+' · Function key preview');
+  flags.clear(); fn=false; draw(); render();
+}
+const sizes={ '⌫':8,'⌦':8,'⇥':6,'\\':6,'⇪':7,'↵':9,'⇧':9,'⌃':5,'⌥':5,'⌘':7,space:18,esc:5 };
+const words={'⇥':'tab','↵':'return','⇧':'shift','⌃':'control','⌥':'option','⌘':'command','⌫':'delete','⌦':'delete'};
+function render(){
+ const rows=[
+  fn?['esc',...Array.from({length:12},(_,i)=>'F'+(i+1)),'⌦']:[String.fromCharCode(96),...'1234567890-=','⌫'],
+  ['⇥',...'qwertyuiop[]\\'],['⇪',..."asdfghjkl;'",'↵'],['⇧',...'zxcvbnm,./','⇧'],
+  ['fn','⌃','⌥','⌘','space','esc',...(fn?['home','pg ↑','pg ↓','end']:['←','↑','↓','→'])]
+ ];
+ keys.replaceChildren();
+ rows.forEach((row,i)=>{
+  const group=document.createElement('div');group.className='row';
+  row.forEach((key,j)=>{
+    const button=document.createElement('button'), word=words[key];
+    const selected=flags.has(key)||key==='fn'&&fn||key==='⇪'&&caps;
+    const special=key.length>1||'⌫⌦⇥⇪↵⇧⌃⌥⌘←↑↓→'.includes(key);
+    const hint=shifts[key]?(flags.has('⇧')?key:shifts[key]):flags.has('⌘')?hints[key]:null;
+    button.className='key'+(key==='space'?' space':special?' control':'')+(key==='↵'?' primary':'')+(selected?' selected':'')+(hint?' hinted':'');
+    button.style.gridColumn='span '+(key==='⇧'&&j!==0?11:key==='esc'&&i===0?4:sizes[key]||4);
+    button.textContent=printed(key);
+    if(word){const txt=document.createElement('b');txt.style.fontWeight='500';txt.textContent=' '+word;button.append(txt)}
+    if(hint){const small=document.createElement('small');small.textContent=hint;button.append(small)}
+    button.setAttribute('aria-label',word||key);button.dataset.key=key;button.onclick=()=>press(key);
+    group.append(button);
+  });keys.append(group);
+ });
+}
+function pointer(){cursor.style.left=x*100+'%';cursor.style.top=y*100+'%'}
+function place(px,py,extend){
+  const r=note.getBoundingClientRect();
+  if(px<r.left||px>r.right||py<r.top||py>r.bottom)return;
+  const point=document.caretPositionFromPoint?.(px,py), range=document.caretRangeFromPoint?.(px,py);
+  const node=point?.offsetNode||range?.startContainer;
+  if(!node||!note.contains(node))return;
+  const cut=document.createRange();cut.selectNodeContents(note);cut.setEnd(node,point?.offset??range.startOffset);
+  pos=Math.min(value.length,cut.toString().length);if(!extend)anchor=pos;draw();
+}
+function clickPointer(){const r=stage.getBoundingClientRect();place(r.left+x*r.width,r.top+y*r.height,dragging)}
+function locked(on){dragging=on;pad.classList.toggle('drag',on);pad.querySelector('strong').textContent=on?'Tap to drop':'Tap to click'}
+let previous,hold;
+pad.addEventListener('wheel',e=>{
+ e.preventDefault();note.scrollTop+=e.deltaY;
+},{passive:false});
+pad.onpointerdown=e=>{
+ pad.setPointerCapture(e.pointerId);previous={x:e.clientX,y:e.clientY,moved:false};
+ hold=setTimeout(()=>{if(!dragging){clickPointer();locked(true);previous.moved=true}},450);
+};
+pad.onpointermove=e=>{
+ if(!previous||!pad.hasPointerCapture(e.pointerId))return;
+ const dx=e.clientX-previous.x,dy=e.clientY-previous.y;
+ if(!previous.moved&&Math.hypot(dx,dy)<3)return;
+ clearTimeout(hold);previous={x:e.clientX,y:e.clientY,moved:true};
+ x=Math.max(0,Math.min(.99,x+dx/pad.clientWidth));y=Math.max(0,Math.min(.97,y+dy/pad.clientHeight));pointer();
+ if(dragging)clickPointer();
+};
+pad.onpointerup=()=>{clearTimeout(hold);if(previous&&!previous.moved){clickPointer();locked(false)}previous=null};
+pad.onpointercancel=()=>{clearTimeout(hold);previous=null;locked(false)};
+note.onclick=e=>place(e.clientX,e.clientY,false);
+el('toggle').onclick=()=>{locked(false);pad.hidden=!pad.hidden;el('toggle').setAttribute('aria-pressed',String(!pad.hidden))};
+document.querySelectorAll('[data-cmd]').forEach(button=>button.onclick=()=>action(button.dataset.cmd));
+function reset(){
+ value='Hi from Elsewhere.\n\nI can type and point on the same screen.';
+ anchor=pos=value.length;clipboard='';undo=[];redo=[];flags=new Set();caps=false;fn=false;
+ x=.64;y=.5;pointer();locked(false);draw();render();
+ status('Try ⌘ A, then type. Slide on the trackpad and tap to place the cursor.');
+}
+el('reset').onclick=()=>{pad.hidden=false;el('toggle').setAttribute('aria-pressed','true');reset()};
+window.addEventListener('blur',()=>{clearTimeout(hold);previous=null;locked(false);flags.clear();caps=false;fn=false;render()});
+reset();
+</script>
+</body></html>
