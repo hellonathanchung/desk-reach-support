@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mac setup and closed-lid access · Elsewhere</title>
+<link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<style>.guide {max-width:42rem;margin:3rem auto}
+.guide h1 {font-size:clamp(2.4rem,6vw,3.6rem)}
+.guide h2 {scroll-margin-top:1rem;padding-top:1.7rem;border-top:1px solid var(--line)}
+.guide strong{color:var(--ink)}
+.guide img{max-width:100%;height:auto;display:block;margin:.8rem 0;border-radius:8px}
+.guide ol{padding-left:1.4rem}.guide li{padding-left:.3rem}.guide li+li{margin-top:1.3rem}
+.jump{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0}
+.jump a{padding:.48rem .8rem;font-size:.95rem;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600}
+.jump a:hover {text-decoration:underline}
+header nav {flex-wrap:wrap;justify-content:flex-end}
+</style></head><body>
+<header><a href="./"><img src="icon.png" width="34" height="34" alt="">Elsewhere</a><nav aria-label="Resources"><a href="./#download">Mac download</a></nav></header>
+<main class="guide"><h1>Reach your Mac while it’s locked</h1><nav class="jump" aria-label="Setup steps"><a href="#add-the-app-to-privacy-security">Permissions</a><a href="#allow-your-mac-account">Screen Sharing</a><a href="#test-before-you-leave">Test login</a><a href="#close-the-lid-without-a-monitor">Closed lid</a></nav>
+<p>Pair your iPhone or iPad while your Mac is awake and unlocked. Keep Elsewhere open and sharing. You can close the app window. Quitting Elsewhere ends access.</p>
+<p><strong>Already paired and seeing the desktop?</strong> <a href="#allow-your-mac-account">Set up the lock screen</a> and <a href="#test-before-you-leave">test the connection</a>.</p>
+<h2 id="add-the-app-to-privacy-security">Add the app to Privacy &amp; Security</h2>
+<p>Open <strong>Elsewhere → Setup Guide</strong> on your Mac. The two permission buttons open the matching lists in <strong>System Settings → Privacy &amp; Security</strong>. The screenshots show macOS Tahoe in dark mode. Your counts and colors may differ.</p>
+<img src="guide/privacy.png" width="193" alt="Privacy & Security selected in the System Settings sidebar">
+<ol>
+<li>
+<p>Click <strong>Open Recording</strong>. Use the first list, <strong>Screen &amp; System Audio Recording</strong>, so Elsewhere can show your desktop and play its sound. The audio-only list cannot share your screen.</p>
+<img src="guide/recording.png" width="453" alt="Screen & System Audio Recording in Privacy & Security">
+</li>
+<li>
+<p>Find <strong>Desk Reach</strong> or <strong>Elsewhere</strong>. If it’s listed, turn it on. If it’s missing, drag the dashed <strong>Drag Elsewhere</strong> tile from the small permissions window into the app list in System Settings. Approve the change on your Mac.</p>
+<img src="guide/drag.png" width="301" alt="Draggable Elsewhere app icon and Desk Reach.app filename">
+<img src="guide/desk-reach.png" width="453" alt="Desk Reach in the app list with its switch on">
+</li>
+<li>
+<p>Click <strong>Open Accessibility</strong> and repeat for clicks and typing. This Accessibility list is inside <strong>Privacy &amp; Security</strong>. Reopen Elsewhere if macOS asks.</p>
+<img src="guide/accessibility.png" width="453" alt="Accessibility row inside Privacy & Security">
+</li>
+</ol>
+<p><strong>No drag window or the drop didn’t work?</strong> Use <strong>+</strong> at the bottom of the relevant app list. Select the copy of <strong>Desk Reach.app</strong> you’re using, then click <strong>Open</strong>. In the new permissions window, <strong>Show in Finder</strong> locates that copy.</p>
+<img src="guide/add-app.png" width="90" alt="Plus button below the app list">
+<p>Choose <strong>Start sharing</strong> on the Mac. Use <strong>Scan pairing code</strong> in Elsewhere on your iPhone or iPad on the same private Wi-Fi. If pairing fails, check <strong>Privacy &amp; Security → Local Network</strong> after the first connection attempt. Allow Elsewhere on both devices.</p>
+<img src="guide/local-network.png" width="453" alt="Local Network in Privacy & Security">
+<h2 id="allow-your-mac-account">Allow your Mac account</h2>
+<ol>
+<li>
+<p>On the Mac, open <strong>System Settings</strong>. Click <strong>General</strong> in the sidebar and then <strong>Sharing</strong>. This also works if searching for “screen sharing” gives no results.</p>
+<img src="guide/general.png" width="193" alt="General selected in the sidebar">
+<img src="guide/sharing.png" width="453" alt="Sharing in the General pane">
+</li>
+<li>
+<p>Click <strong>ⓘ</strong> on the right of <strong>Screen Sharing</strong>. Turn on Screen Sharing. Leave request-based control and the VNC password off. Elsewhere uses your Mac login.</p>
+<img src="guide/screen-sharing.png" width="453" alt="Screen Sharing with a blue switch and an information button on the right">
+</li>
+<li>
+<p>Set <strong>Allow access for</strong> to <strong>Only these users</strong>. Here the <strong>+</strong> button adds a person. Choose <strong>Users &amp; Groups</strong>, select your Mac account, and click <strong>Select</strong>. If you want only your account to have access, add it first, then select <strong>Administrators</strong> and click <strong>−</strong>. Review who remains and click <strong>Done</strong>.</p>
+<img src="guide/only-users.png" width="452" alt="Example before adding an account. Only these users is selected, Administrators is listed and plus and minus are at the lower left.">
+</li>
+</ol>
+<h2 id="test-before-you-leave">Test before you leave</h2>
+<ol>
+<li>In the paired iPhone or iPad app, tap <strong>Tools → Open login screen</strong>. Sign in with the Mac account you allowed. If the lock screen asks again, tap its password field or <strong>Show keyboard</strong>. Tap <strong>Done</strong> to return to the desktop.</li>
+<li>On the Mac, press <strong>Control–Command–Q</strong> to lock. Reconnect from your paired device. You can also use <strong>Setup Guide → Check login screen access → Check service</strong> on the Mac to confirm the service responds. That check alone cannot verify your password.</li>
+<li>For access away from home, turn on <strong>Elsewhere → Allow Internet Access</strong> on the Mac. Connect once on home Wi-Fi, then try the paired app over cellular or another network. Keep the Mac awake. <strong>Wake Mac</strong> is for the same local network.</li>
+</ol>
+<h2 id="close-the-lid-without-a-monitor">Close the lid without a monitor</h2>
+<p><strong>Closed-Lid Access is a beta in <a href="https://github.com/hellonathanchung/desk-reach-support/releases/tag/mac-1.0-10">Mac build 10</a>.</strong> It creates a temporary virtual display while your MacBook is plugged in. Keep the Mac on a hard, ventilated surface. Never carry it in a bag while it’s running.</p>
+<ol>
+<li>
+<p><a href="#test-before-you-leave">Test your login</a> with the lid open. Leave Elsewhere running and sharing. In <strong>Elsewhere → Shared Display</strong>, choose <strong>Main Display (Automatic)</strong>. Disconnect your device first if you need to change this setting.</p>
+</li>
+<li>
+<p>Open <strong>Elsewhere → Closed-Lid Access</strong> and choose <strong>Start Closed-Lid Access</strong>. A second desktop appears. Keep the window open. You can minimize it.</p>
+<img src="guide/Closed-Lid-Access.png" width="454" alt="Elsewhere Closed-Lid Access window showing the power check and Start Closed-Lid Access button at the bottom right">
+</li>
+<li>
+<p>Wait for <strong>Virtual display ready</strong>, press <strong>Control–Command–Q</strong> and check that your Mac is locked. Then close the lid. Closing it alone may leave the Mac unlocked.</p>
+</li>
+<li>
+<p>Reconnect from your paired iPad or iPhone. Sign in and check that you can see the desktop, move the pointer and type. Try another network before you leave.</p>
+</li>
+</ol>
+<p><strong>To stop</strong>, reopen the lid or click <strong>Stop Closed-Lid Access</strong>. Disconnecting power, quitting either app, stopping sharing or a serious thermal warning also ends the session. Start it again next time you want to close the lid.</p>
+<p><strong>If the Mac sleeps or the screen stays black</strong>, reopen the lid and check the power connection. The virtual display uses an undocumented macOS interface. Behavior can vary by Mac and macOS version. Leave the lid open and lock with <strong>Control–Command–Q</strong> if your test fails. You can also use Apple’s closed-display setup with power, a monitor, keyboard and mouse.</p>
+<p>After a FileVault restart, unlock locally once so Elsewhere can start.</p>
+<p>Apple’s instructions cover <a href="https://support.apple.com/guide/mac-help/mchld6aa7d23/mac">screen recording</a>, <a href="https://support.apple.com/guide/mac-help/mh43185/mac">Accessibility</a>, <a href="https://support.apple.com/guide/mac-help/mh11848/mac">Screen Sharing</a> and <a href="https://support.apple.com/en-us/102501">external displays with the lid closed</a>.</p>
+</main><footer><a href="./#support">Contact support</a></footer></body></html>
