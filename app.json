@@ -1,0 +1,41 @@
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "@id": "https://nathanchung.com/elsewhere#app",
+  "name": "Elsewhere: Remote Mac Control",
+  "alternateName": "Elsewhere",
+  "identifier": "6844906677",
+  "author": {
+    "@type": "Person",
+    "name": "Nathan Chung",
+    "url": "https://nathanchung.com/"
+  },
+  "description": "Elsewhere is a remote desktop app by Nathan Chung for controlling your own Mac from an iPhone or iPad. Pair on the same private Wi-Fi, then use touch, a trackpad or a keyboard at home or away.",
+  "applicationCategory": "UtilitiesApplication",
+  "genre": "Productivity",
+  "applicationSubCategory": "Remote desktop",
+  "operatingSystem": [
+    "iOS 17.5 or later",
+    "iPadOS 17.5 or later"
+  ],
+  "softwareRequirements": "The free Elsewhere Mac companion on an Apple silicon Mac running macOS 14.5 or later.",
+  "featureList": [
+    "Control the Mac desktop with touch, a trackpad or keyboard shortcuts",
+    "Listen to Mac audio",
+    "Use a private local network or enable internet access on the Mac",
+    "Connect to an SSH terminal with Remote Login enabled on the Mac"
+  ],
+  "url": "https://nathanchung.com/elsewhere",
+  "image": "https://nathanchung.com/s/elsewhere-icon.png",
+  "screenshot": [
+    "https://nathanchung.com/s/ipad-coast.webp",
+    "https://nathanchung.com/s/iphone-coast.webp"
+  ],
+  "sameAs": "https://apps.apple.com/us/app/elsewhere-remote-mac-control/id6844906677",
+  "installUrl": "https://apps.apple.com/app/id6844906677",
+  "softwareHelp": {
+    "@type": "WebPage",
+    "name": "Elsewhere Mac download and setup",
+    "url": "https://nathanchung.com/elsewhere#ew-setup"
+  }
+}

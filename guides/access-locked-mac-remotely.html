@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to access a locked Mac from an iPhone or iPad | Elsewhere</title>
+<meta name="description" content="Set up Screen Sharing for your Mac account and test the lock screen in Elsewhere while you’re nearby. Learn when FileVault requires a local unlock.">
+<link rel="canonical" href="https://hellonathanchung.github.io/desk-reach-support/guides/access-locked-mac-remotely.html">
+<meta property="og:title" content="How to access a locked Mac from an iPhone or iPad | Elsewhere">
+<meta property="og:description" content="Set up Screen Sharing for your Mac account and test the lock screen in Elsewhere while you’re nearby. Learn when FileVault requires a local unlock.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hellonathanchung.github.io/desk-reach-support/guides/access-locked-mac-remotely.html">
+<meta property="og:image" content="https://nathanchung.com/s/elsewhere-icon.png">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="guides.css">
+</head>
+<body>
+<a href="#article" class="skip">Skip to guide</a>
+<header>
+<a href="https://nathanchung.com/elsewhere"><img src="../icon.png" width="34" height="34" alt="">Elsewhere</a>
+<nav aria-label="Resources"><a href="../#guides">All guides</a><a href="../#support">Support</a></nav>
+</header>
+<main id="article">
+<article>
+<p class="eyebrow">Elsewhere guide · Mac lock screen</p>
+<h1>How to access a locked Mac from an iPhone or iPad</h1>
+<p class="intro">A locked Mac can stay awake and keep sharing. Test the entire sign-in while you’re beside it, so you know you can return to your desktop without reaching for the Mac keyboard.</p>
+<div class="requirements"><p>Start with an awake, unlocked Apple silicon Mac on macOS 14.5 or later and a paired iPhone or iPad on iOS or iPadOS 17.5 or later.</p>
+<p>New users need Elsewhere Monthly for remote desktop and SSH. <a href="https://nathanchung.com/elsewhere#ew-price">See pricing and trial eligibility</a>.</p></div>
+<ol class="steps" role="list">
+<li><h2>Check your desktop connection</h2><p>Connect in Elsewhere on the same private Wi-Fi. Confirm you can move a window. If this is your first connection, choose <strong>Start sharing</strong> on the Mac and <strong>Scan pairing code</strong> on your mobile device while the Mac is unlocked.</p></li>
+<li><h2>Allow your Mac account</h2><p>On the Mac, open System Settings → General → Sharing. Open the information panel beside <strong>Screen Sharing</strong> and turn it on. Under Allow access for, choose <strong>Only these users</strong> and add your Mac account. Review the allowed list. Leave the separate VNC password off.</p></li>
+<li><h2>Test with the Mac locked</h2><p>Disconnect the mobile session and leave Elsewhere running and sharing on the Mac. With the lid open on a MacBook, press <strong>Control–Command–Q</strong> to lock the screen. Reconnect from the paired device.</p></li>
+<li><h2>Return to the desktop</h2><p>In Elsewhere, choose <strong>Open login screen</strong> from Tools. Sign in with the Mac account you allowed. If the lock screen asks again, tap the password field or Show keyboard. Once unlocked, tap Done and confirm you can move a Finder window.</p></li>
+</ol>
+<p><a href="https://nathanchung.com/elsewhere#ew-setup">Check your Mac setup</a></p>
+<section><h2>Troubleshooting</h2>
+<h3>Can’t sign in?</h3><p>On the Mac, check that your account is allowed. Setup Guide → <strong>Check login screen access</strong> → <strong>Check service</strong> tests the service. Only a sign-in tests your account.</p>
+<h3>Did your Mac restart?</h3><p>After a restart with FileVault enabled, unlock the Mac locally first. Keep it awake and sharing. If you enabled <strong>Screen Sharing</strong> only for this test, you can turn it off again in Sharing settings.</p>
+</section>
+</article>
+<section><h2>More Elsewhere guides</h2><ul><li><a href="control-mac-from-iphone-away-from-home.html">Control your Mac from an iPhone away from home</a></li>
+<li><a href="ipad-mac-remote-desktop.html">Use an iPad as a Mac remote desktop</a></li>
+<li><a href="ssh-from-iphone-to-mac.html">SSH into your Mac from an iPhone</a></li></ul></section>
+</main>
+<footer><a href="https://nathanchung.com/elsewhere">See Elsewhere demos, pricing and downloads</a><a href="../privacy.html">Privacy</a></footer>
+</body></html>

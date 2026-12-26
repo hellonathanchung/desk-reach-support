@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to SSH into your Mac from an iPhone | Elsewhere</title>
+<meta name="description" content="Use Elsewhere’s SSH Terminal on private Wi-Fi. Allow your Mac account, verify the host fingerprint and check which Mac answered before you start work.">
+<link rel="canonical" href="https://hellonathanchung.github.io/desk-reach-support/guides/ssh-from-iphone-to-mac.html">
+<meta property="og:title" content="How to SSH into your Mac from an iPhone | Elsewhere">
+<meta property="og:description" content="Use Elsewhere’s SSH Terminal on private Wi-Fi. Allow your Mac account, verify the host fingerprint and check which Mac answered before you start work.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hellonathanchung.github.io/desk-reach-support/guides/ssh-from-iphone-to-mac.html">
+<meta property="og:image" content="https://nathanchung.com/s/elsewhere-icon.png">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="guides.css">
+</head>
+<body>
+<a href="#article" class="skip">Skip to guide</a>
+<header>
+<a href="https://nathanchung.com/elsewhere"><img src="../icon.png" width="34" height="34" alt="">Elsewhere</a>
+<nav aria-label="Resources"><a href="../#guides">All guides</a><a href="../#support">Support</a></nav>
+</header>
+<main id="article">
+<article>
+<p class="eyebrow">Elsewhere guide · SSH terminal</p>
+<h1>How to SSH into your Mac from an iPhone</h1>
+<p class="intro">If you only need a terminal, connect directly to your Mac with SSH. You can check the Mac’s name from your iPhone without opening a remote desktop or pairing the screen.</p>
+<div class="requirements"><p>For this local test, use Elsewhere on iOS 17.5 or later and an awake Mac on the same private Wi-Fi, with permission to use your Mac account for Remote Login.</p>
+<p>New users need Elsewhere Monthly for remote desktop and SSH. <a href="https://nathanchung.com/elsewhere#ew-price">See pricing and trial eligibility</a>.</p></div>
+<ol class="steps" role="list">
+<li><h2>Allow Remote Login on the Mac</h2><p>Open System Settings → General → Sharing. Open the information panel for <strong>Remote Login</strong> and turn it on. Under Allow access for, choose <strong>Only these users</strong> and add your Mac account. Leave your router settings unchanged.</p></li>
+<li><h2>Enter the Mac’s details</h2><p>On the iPhone, open <strong>SSH Terminal</strong> in Elsewhere. Enter your Mac’s local hostname ending in .local or its private IPv4 address. Use your Mac account’s short name. Keep port 22 if you use the default SSH settings.</p></li>
+<li><h2>Verify the Mac before signing in</h2><p>When Elsewhere displays a host fingerprint, run the command it shows in Terminal on the Mac itself. Compare the complete fingerprints. Choose <strong>Trust and connect</strong> only if they match, then sign in using your Mac account password.</p></li>
+<li><h2>Check which Mac answered</h2><p>At the prompt on your iPhone, type <code>hostname</code> and press Return. Compare the result with the same command in Terminal on the Mac. Type <code>exit</code> to end the session. If you enabled <strong>Remote Login</strong> only for this test, turn it off again on the Mac.</p></li>
+</ol>
+<p><a href="https://nathanchung.com/elsewhere#ew-answers">Read the SSH and privacy answers</a></p>
+<section><h2>Troubleshooting</h2>
+<h3>Connection timed out?</h3><p>Check that the Mac is awake and <strong>Remote Login</strong> is on. If the .local name fails, try the Mac’s current private address on the same network.</p>
+<h3>The saved host key changed?</h3><p>Stop and verify the fingerprint on the Mac before replacing a trusted key. If you can’t confirm the change, leave the saved entry intact and disconnect.</p>
+</section>
+</article>
+<section><h2>More Elsewhere guides</h2><ul><li><a href="control-mac-from-iphone-away-from-home.html">Control your Mac from an iPhone away from home</a></li>
+<li><a href="ipad-mac-remote-desktop.html">Use an iPad as a Mac remote desktop</a></li>
+<li><a href="access-locked-mac-remotely.html">Sign in to a locked Mac remotely</a></li></ul></section>
+</main>
+<footer><a href="https://nathanchung.com/elsewhere">See Elsewhere demos, pricing and downloads</a><a href="../privacy.html">Privacy</a></footer>
+</body></html>

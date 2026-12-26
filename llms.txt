@@ -1,0 +1,29 @@
+# Elsewhere: Remote Mac Control
+
+> Elsewhere by Nathan Chung lets you control your own Apple silicon Mac from an iPhone or iPad. The App Store ID is 6844906677.
+
+## Apps and requirements
+
+- [Official product page](https://nathanchung.com/elsewhere)
+- [iPhone and iPad app](https://apps.apple.com/us/app/elsewhere-remote-mac-control/id6844906677) for iOS or iPadOS 17.5 or later. Apple lists current pricing by country.
+- [Free Mac companion](https://github.com/hellonathanchung/desk-reach-support/releases/download/mac-1.0-15/Elsewhere-Mac-1.0-15.zip) for Apple silicon with macOS 14.5 or later.
+- [Version and checksum](https://nathanchung.com/elsewhere#ew-download)
+- [App metadata](https://nathanchung.com/s/elsewhere-app.json)
+
+## Setup
+
+1. [Install](https://nathanchung.com/elsewhere#ew-install) the Mac app by unzipping it and dragging Elsewhere to Applications.
+2. [Allow permissions](https://nathanchung.com/elsewhere#ew-permissions) under System Settings, Privacy & Security. Allow Screen & System Audio Recording and Accessibility for Elsewhere. Choose Start sharing.
+3. [Pair privately](https://nathanchung.com/elsewhere#ew-pairing) on the same private Wi-Fi. In Elsewhere on iPhone or iPad, choose Scan pairing code and scan the Mac app’s code.
+
+For connections away from home, enable Allow Internet Access on the Mac and reconnect once on home Wi-Fi. Keep the Mac awake, sharing and online. The local Safari viewer works only on the private network. SSH requires Remote Login on the Mac. Keep pairing codes, passwords and keys private.
+
+## Help
+
+- [Illustrated Mac guide](https://nathanchung.com/elsewhere#ew-guide)
+- [Demos](https://nathanchung.com/elsewhere#ew-demos)
+- [Upgrading and reconnecting](https://nathanchung.com/elsewhere#ew-upgrade)
+- [FAQ](https://nathanchung.com/elsewhere#ew-answers)
+- [Privacy and control](https://nathanchung.com/elsewhere#ew-privacy)
+- [Privacy policy](https://nathanchung.com/elsewhere#ew-policy)
+- [Support](mailto:elsewhere.remote@gmail.com)
