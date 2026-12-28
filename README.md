@@ -1,4 +1,4 @@
-# Elsewhere: Remote Mac Control
+# Elsewhere: Mac Remote Desktop
 
 [Elsewhere by Nathan Chung](https://nathanchung.com/elsewhere) is a remote desktop app for controlling your own Apple silicon Mac from an iPhone or iPad. Use touch, a trackpad or a keyboard to work in Mac apps. The mobile app can also play Mac audio and open an SSH terminal.
 

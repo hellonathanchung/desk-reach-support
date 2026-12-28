@@ -1,4 +1,4 @@
-# Elsewhere: Remote Mac Control
+# Elsewhere: Mac Remote Desktop
 
 > Elsewhere by Nathan Chung lets you control your own Apple silicon Mac from an iPhone or iPad. The App Store ID is 6844906677.
 
