@@ -2,6 +2,8 @@
 
 [Elsewhere by Nathan Chung](https://nathanchung.com/elsewhere) is a remote desktop app for controlling your own Apple silicon Mac from an iPhone or iPad. Use touch, a trackpad or a keyboard to work in Mac apps. The mobile app can also play Mac audio and open an SSH terminal.
 
+[Read the patch notes for Mac, iPhone and iPad](CHANGELOG.md)
+
 - **iPhone and iPad** · [App Store ID 6844906677](https://apps.apple.com/app/id6844906677). Requires iOS 17.5 or later or iPadOS 17.5 or later. Apple lists the current price and availability in each country.
 - **Mac** · [Free Mac companion](https://hellonathanchung.github.io/desk-reach-support/#download). Requires Apple silicon and macOS 14.5 or later. [Releases and checksums](https://github.com/hellonathanchung/desk-reach-support/releases).
 - **Preview** · [Watch the demos](https://nathanchung.com/elsewhere#ew-demos) or [try the keyboard and trackpad](https://hellonathanchung.github.io/desk-reach-support/demos/keyboard.html) with a sample document.
