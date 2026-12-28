@@ -8,7 +8,7 @@
 - [iPhone and iPad app](https://apps.apple.com/us/app/elsewhere-remote-mac-control/id6844906677) for iOS or iPadOS 17.5 or later. Apple lists current pricing by country.
 - [Free Mac companion](https://github.com/hellonathanchung/desk-reach-support/releases/download/mac-1.0-22/Elsewhere-Mac-1.0-22.zip) for Apple silicon with macOS 14.5 or later.
 - [Version and checksum](https://github.com/hellonathanchung/desk-reach-support/releases/tag/mac-1.0-22)
-- [App metadata](https://nathanchung.com/s/elsewhere-app.json)
+- [App metadata](https://hellonathanchung.github.io/desk-reach-support/app.json)
 
 ## Setup
 
