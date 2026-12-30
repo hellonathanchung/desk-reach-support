@@ -23,7 +23,6 @@ For connections away from home, enable Allow Internet Access on the Mac and reco
 
 - [Send and receive files, links and notes](https://hellonathanchung.github.io/desk-reach-support/#transfer). Mac-to-device sharing requires Mac 24 and mobile 1.5 or later. Both directions require Receive Photos and Files on the Mac. Share over the internet also requires Mac 25 and mobile 1.7 or later, Allow Internet Access and one reconnect at home.
 - [Use a second display](https://hellonathanchung.github.io/desk-reach-support/#second-display). Mac 25 and mobile 1.6 or later can extend a compatible desktop. Moving windows from the device requires mobile 1.7 or later and separate Mac permission.
-- [Review and paste a draft into Codex or Claude](https://hellonathanchung.github.io/desk-reach-support/#chat-drafts). The user sends it from the selected Mac app.
 
 - [Illustrated Mac guide](https://nathanchung.com/elsewhere#ew-guide)
 - [Demos](https://nathanchung.com/elsewhere#ew-demos)

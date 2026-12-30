@@ -11,15 +11,14 @@ The Mac companion and the mobile app update separately. Each Mac build links to 
 - **One Inbox.** Check the Direction column for received files, items ready to save and completed transfers.
 - **Second display.** Extend your desktop to an iPhone or iPad with mobile 1.6 or later. Enable window controls separately to arrange windows and move them between screens with mobile 1.7 or later.
 - **Share away from home.** With mobile 1.7 or later, enable internet access and file reception, then reconnect once on home Wi-Fi. Local sharing still works without internet access.
-- **Drafts.** With mobile 1.7 or later, see when the Mac has handled the paste request. Review the draft in your selected Codex or Claude chat and choose when to send it.
 
 ### [1.0 · Build 24](https://github.com/hellonathanchung/desk-reach-support/releases/tag/mac-1.0-24) — December 28, 2026
 
 - **Inbox works in both directions.** See files received from your iPhone or iPad, share a file, link or note back, and withdraw a shared item. On your device, save a copy before disconnecting.
-- **Review a draft on your device.** Paste a comment and optional screenshot into an open Codex or Claude conversation on your Mac. This replaces the Mac clipboard. You choose when to send the draft.
+- **Review a draft on your device (mobile 1.5 and 1.6).** Paste a comment and optional screenshot into an open Codex or Claude conversation on your Mac. This replaces the Mac clipboard. You choose when to send the draft.
 - Choose which Mac apps to allow for shortcuts. This build also improves active-window tracking and reconnection after brief network interruptions.
 
-[Receiving items from the Mac](https://hellonathanchung.github.io/desk-reach-support/#transfer) and [pasting drafts](https://hellonathanchung.github.io/desk-reach-support/#chat-drafts) require **iPhone or iPad version 1.5 or later**. Earlier versions can still connect. Updating the Mac keeps your saved pairings and settings.
+[Receiving items from the Mac](https://hellonathanchung.github.io/desk-reach-support/#transfer) requires **iPhone or iPad version 1.5 or later**. Earlier versions can still connect. Updating the Mac keeps your saved pairings and settings.
 
 ### [1.0 · Build 22](https://github.com/hellonathanchung/desk-reach-support/releases/tag/mac-1.0-22) — December 28, 2026
 
