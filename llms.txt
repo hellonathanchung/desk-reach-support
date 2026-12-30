@@ -6,8 +6,8 @@
 
 - [Official product page](https://nathanchung.com/elsewhere)
 - [iPhone and iPad app](https://apps.apple.com/us/app/elsewhere-remote-mac-control/id6844906677) for iOS or iPadOS 17.5 or later. Apple lists current pricing by country.
-- [Free Elsewhere Mac companion](https://github.com/hellonathanchung/desk-reach-support/releases/download/mac-1.0-24/Elsewhere-Mac-1.0-24.zip) for Apple silicon with macOS 14.5 or later.
-- [Version and checksum](https://github.com/hellonathanchung/desk-reach-support/releases/tag/mac-1.0-24)
+- [Free Elsewhere Mac companion](https://github.com/hellonathanchung/desk-reach-support/releases/download/mac-1.0-25/Elsewhere-Mac-1.0-25.zip) for Apple silicon with macOS 14.5 or later.
+- [Version and checksum](https://github.com/hellonathanchung/desk-reach-support/releases/tag/mac-1.0-25)
 - [Patch notes for Mac, iPhone and iPad](https://github.com/hellonathanchung/desk-reach-support/blob/main/CHANGELOG.md)
 - [App metadata](https://hellonathanchung.github.io/desk-reach-support/app.json)
 
@@ -21,7 +21,8 @@ For connections away from home, enable Allow Internet Access on the Mac and reco
 
 ## Help
 
-- [Send and receive files, links and notes](https://hellonathanchung.github.io/desk-reach-support/#transfer). Mac-to-device sharing requires Mac 24 and mobile 1.5 or later.
+- [Send and receive files, links and notes](https://hellonathanchung.github.io/desk-reach-support/#transfer). Mac-to-device sharing requires Mac 24 and mobile 1.5 or later. Both directions require Receive Photos and Files on the Mac. Share over the internet also requires Mac 25 and mobile 1.7 or later, Allow Internet Access and one reconnect at home.
+- [Use a second display](https://hellonathanchung.github.io/desk-reach-support/#second-display). Mac 25 and mobile 1.6 or later can extend a compatible desktop. Moving windows from the device requires mobile 1.7 or later and separate Mac permission.
 - [Review and paste a draft into Codex or Claude](https://hellonathanchung.github.io/desk-reach-support/#chat-drafts). The user sends it from the selected Mac app.
 
 - [Illustrated Mac guide](https://nathanchung.com/elsewhere#ew-guide)
